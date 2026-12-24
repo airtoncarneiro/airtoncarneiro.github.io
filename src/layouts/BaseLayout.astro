@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Senior Data Engineer',
+  description = 'Senior Data Engineer @ PagBank | +20 anos com SQL, Data Platforms (AWS & Databricks), Feature Engineering, Observabilidade e GenAI.',
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+const fullTitle = pathname === '/'
+  ? 'Airton Carneiro | Senior Data Engineer'
+  : `${title} | Airton Carneiro`;
+---
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content={description}>
+  <title>{fullTitle}</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={Astro.url.href}>
+  <meta property="og:image" content="https://airtoncarneiro.github.io/img/avatar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="/">Airton Carneiro.</a>
+      <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="primary-nav" aria-label="Navegação principal">
+        <a href="/experience/" class={pathname.startsWith('/experience') ? 'active' : ''}>Experiência</a>
+        <a href="/projects/" class={pathname.startsWith('/projects') ? 'active' : ''}>Projetos</a>
+        <a href="/skills/" class={pathname.startsWith('/skills') ? 'active' : ''}>Competências</a>
+        <a href="/blog/" class={pathname.startsWith('/blog') || pathname.startsWith('/2024') ? 'active' : ''}>Blog</a>
+        <a href="/contact/" class={pathname.startsWith('/contact') ? 'active' : ''}>Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>© 2026 Airton Carneiro · Senior Data Engineer @ PagBank</p>
+      <div class="footer-links">
+        <a href="https://br.linkedin.com/in/airton-carneiro" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/airtoncarneiro" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('primary-nav');
+    if (toggle && nav) {
+      toggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../data/portfolio';
+
+const tier1 = projects.filter((p) => p.featured);
+const tier2 = projects.filter((p) => !p.featured);
+---
+
+<BaseLayout
+  title="Projetos"
+  description="Projetos de Engenharia de Dados, Databricks, AWS, Apache Spark, Terraform e GenAI."
+>
+  <span class="sticker">🚀 Engenharia de Dados · Cloud · GenAI</span>
+  <h1>Projetos</h1>
+  <p class="lead">Repositórios selecionados que demonstram arquitetura de plataformas de dados, streaming e ETL serverless na AWS, infraestrutura como código e aplicações práticas de GenAI.</p>
+
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-pill bg-yellow">Destaques em Dados &amp; Cloud</h2>
+    </div>
+    <div class="grid-2">
+      {tier1.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-pill bg-mint">DataOps, GenAI &amp; Ingestão</h2>
+    </div>
+    <div class="grid-2">
+      {tier2.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <a class="btn yellow" href="https://github.com/airtoncarneiro?tab=repositories" target="_blank" rel="noopener">
+      Explorar todos os repositórios no GitHub →
+    </a>
+  </section>
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+const { frontmatter } = Astro.props;
+---
+
+<BaseLayout title={frontmatter.title} description={frontmatter.description}>
+  <article class="post">
+    <header class="post-header">
+      <a class="text-link" href="/blog/" style="display:inline-block;margin-bottom:16px;">← Todos os artigos</a>
+      <h1>{frontmatter.title}</h1>
+      <div class="post-meta">
+        <span>{frontmatter.dateLabel}</span>
+        {frontmatter.tags && frontmatter.tags.length > 0 && (
+          <>
+            <span>·</span>
+            <span>{frontmatter.tags.join(' · ')}</span>
+          </>
+        )}
+      </div>
+    </header>
+    <div class="post-content">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

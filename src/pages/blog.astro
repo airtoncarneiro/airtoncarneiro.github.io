@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Blog"
+  description="Artigos técnicos sobre Engenharia de Dados, SQL, AWS, Feature Engineering e desenvolvimento."
+>
+  <span class="sticker">✍️ Escrita Técnica</span>
+  <h1>Blog &amp; Artigos Técnicos</h1>
+  <p class="lead">Aprendizados práticos sobre SQL, AWS, Engenharia de Dados e ferramentas de desenvolvimento.</p>
+
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-pill bg-yellow">Publicações no site</h2>
+    </div>
+    <div class="grid-2">
+      <article class="sketch-card">
+        <span class="sticker" style="margin-bottom:10px;">14/07/2024 · AWS · Lambda · VS Code</span>
+        <h3>Debugando Localmente AWS Lambda no VS Code</h3>
+        <p>Passo a passo prático para configurar e depurar funções AWS Lambda localmente no VS Code sem depender do editor do console.</p>
+        <a class="text-link" href="/2024/07/14/debugando_aws_lambda_locamente_no_vscode/" style="align-self:flex-start;margin-top:auto;">Ler artigo →</a>
+      </article>
+
+      <article class="sketch-card">
+        <span class="sticker" style="margin-bottom:10px;">13/07/2024 · SQL · Left Join</span>
+        <h3>Você comete este erro no Left Join?</h3>
+        <p>Um erro comum ao usar filtros na cláusula WHERE com Left Join — e como manter todos os registros da tabela principal corretamente.</p>
+        <a class="text-link" href="/2024/07/13/Voce-comete-este-erro-no-Left-Join/" style="align-self:flex-start;margin-top:auto;">Ler artigo →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-pill bg-sky">Artigos em destaque no LinkedIn</h2>
+    </div>
+    <div class="grid-2">
+      <article class="sketch-card">
+        <span class="sticker" style="margin-bottom:10px;">Feature Engineering</span>
+        <h3>Como organizar Feature Groups para Modelos de Machine Learning</h3>
+        <p>Boas práticas para estruturar Books de Variáveis, modularizar SQLs monolíticos e garantir governança e reutilização em ML.</p>
+        <a class="text-link" href="https://br.linkedin.com/in/airton-carneiro" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;">Ver no LinkedIn →</a>
+      </article>
+
+      <article class="sketch-card">
+        <span class="sticker" style="margin-bottom:10px;">Dados Públicos · Scrapy</span>
+        <h3>Insights extraídos do TSE usando Scrapy e Google Data Studio</h3>
+        <p>Coleta de dados de candidatos das eleições com Scrapy e visualização analítica em dashboard público.</p>
+        <a class="text-link" href="https://br.linkedin.com/in/airton-carneiro" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto;">Ver no LinkedIn →</a>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

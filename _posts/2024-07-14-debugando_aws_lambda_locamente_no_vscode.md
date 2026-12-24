@@ -1,4 +1,12 @@
-# Debugando Localmente AWS Lambda no VS Code
+---
+layout: post
+title: "Debugando Localmente AWS Lambda no VS Code"
+author: Airton Carneiro
+date: 2024-07-14 10:00:00 -0300
+description: "Passo a passo para configurar e depurar funções AWS Lambda localmente no VS Code."
+tags: [aws, lambda, vscode, python]
+permalink: /2024/07/14/debugando_aws_lambda_locamente_no_vscode/
+---
 
 ## Introdução
 
@@ -7,14 +15,14 @@ Aqui irei abordar sobre como debugar função Lambda da AWS localmente usando o 
 Após pesquisar nas documentações da AWS, em blogs e no Youtube, percebi que este conteúdo é muito pouco e ralo. Eu arriscaria dizer que 95% dos tutoriais são demonstrações usando o AWS Management Console. Assim, resolvi dar uma contribuição fazendo este tutorial para aqueles que desejam debugar no VS Code e está encontrando dificuldades. Vamos lá?
 
 Escreverei o passo a passo para que um maior número de pessoas possa acompanhar mas você pode pular para o que interessar. ;)
-<br>
-:::info
-O meu VS Code estará em inglês. Assim, reaquede os comandos para o idioma do seu.
-:::
 
-:::warning
-Gostaria de ter feito um único post abordando o debug e deploy. No entanto, este já ficou mais longo do que imaginava e, assim, terá um outro tratando apenas do deploy.
-:::
+<div class="callout">
+<strong>Nota:</strong> O meu VS Code estará em inglês. Assim, adeque os comandos para o idioma do seu.
+</div>
+
+<div class="callout warning">
+<strong>Aviso:</strong> Gostaria de ter feito um único post abordando o debug e deploy. No entanto, este já ficou mais longo do que imaginava e, assim, terá um outro tratando apenas do deploy.
+</div>
 
 ## Artigos:
 - [x] Debugando Localmente AWS Lambda no VS Code
